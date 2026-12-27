@@ -1,0 +1,31 @@
+digraph lifecycle {
+  layout=neato
+  splines=line
+  outputorder=edgesfirst
+  node [shape=box, style="rounded,filled", fillcolor=white, color=black, fontname="Helvetica", fontsize=12, width=2.4, height=0.75, fixedsize=true]
+  edge [color="#444444", penwidth=1.5, arrowsize=0.8]
+
+  specification  [pos="-4.6,4.6!", fillcolor="#eeeeee", label=<<b>Specification</b><br/><font point-size="10">informal specification</font>>]
+  maintenance    [pos="0,4.6!", label=<<b>Maintenance</b><br/><font point-size="10">new or changed requirements</font>>]
+  deployment     [pos="4.6,4.6!", label=<<b>Deployment</b><br/><font point-size="10">installable application, release</font>>]
+  requirements   [pos="-3.9,3.2!", label=<<b>Requirements analysis</b><br/><font point-size="10">requirements, scenarios</font>>]
+  structure      [pos="-3.0,1.9!", label=<<b>Design: structure</b><br/><font point-size="10">detailed specification,<br/>component diagram</font>>]
+  behaviour      [pos="-2.1,0.6!", label=<<b>Design: behaviour</b><br/><font point-size="10">statecharts with contracts</font>>]
+  implementation [pos="0,-0.7!", label=<<b>Implementation (coding)</b><br/><font point-size="10">application logic, user interface</font>>]
+  unit           [pos="2.1,0.6!", label=<<b>Unit testing</b><br/><font point-size="10">each statechart or computing<br/>component on its own</font>>]
+  integration    [pos="3.0,1.9!", label=<<b>Integration testing</b><br/><font point-size="10">components connected<br/>to each other</font>>]
+  acceptance     [pos="3.9,3.2!", label=<<b>Acceptance testing</b><br/><font point-size="10">scenarios on all components,<br/>tests of the user interface</font>>]
+
+  increments [pos="0,3.8!", shape=plaintext, style="", height=0.4, label=<<b>small increments</b><br/><font point-size="10">tests are written before the behaviour they check</font>>, width=3.4]
+
+  specification -> requirements -> structure -> behaviour -> implementation -> unit -> integration -> acceptance -> deployment -> maintenance -> requirements
+  node [shape=plaintext, style="", width=1, height=0.2, fontsize=10, fontcolor="#3a6ea5", label="verifies"]
+  verifies1 [pos="0,3.32!"]
+  verifies2 [pos="0,2.02!"]
+  verifies3 [pos="0,0.72!"]
+
+  edge [style=dashed, color="#3a6ea5", penwidth=1.2, dir=back]
+  requirements -> acceptance
+  structure -> integration
+  behaviour -> unit
+}

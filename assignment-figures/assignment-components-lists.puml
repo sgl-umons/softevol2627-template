@@ -1,0 +1,82 @@
+@startuml
+' Example: a car park (simplified), with the events listed inside the components
+left to right direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultTextAlignment left
+skinparam nodesep 30
+skinparam ranksep 60
+skinparam component {
+  BackgroundColor white
+  BorderColor black
+  BackgroundColor<<reactive>> #FFC0C0
+  BackgroundColor<<computing>> #FFF2B3
+}
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor black
+}
+
+actor Driver as driver
+
+component "**Ticket reader**" as reader <<reactive>> {
+  rectangle reader_events [
+    **receives**
+       from **Driver**
+          ticket_insert(number : integer)
+       from **Barrier**
+          barrier_closed()
+    **sends**
+       to **Barrier**
+          ticket_accepted()
+  ]
+}
+
+component "**Ticket check**" as tickets <<computing>> {
+  rectangle ticket_operations [
+    **operations**
+       is_valid(number : integer) : boolean
+  ]
+}
+
+component "**Car sensor**" as sensor <<input>> {
+  rectangle sensor_events [
+    **sends**
+       to **Barrier**
+          car_passed()
+  ]
+}
+
+component "**Barrier**" as barrier <<reactive>> {
+  rectangle barrier_events [
+    **receives**
+       from **Ticket reader**
+          ticket_accepted()
+       from **Car sensor**
+          car_passed()
+    **sends**
+       to **Ticket reader**
+          barrier_closed()
+       to **Traffic light**
+          light_turn_green()
+          light_turn_red()
+  ]
+}
+
+component "**Traffic light**" as light <<output>> {
+  rectangle light_receives [
+    **receives**
+       from **Barrier**
+          light_turn_green()
+          light_turn_red()
+  ]
+}
+
+driver --> reader
+sensor --> barrier
+reader --> barrier
+reader <-- barrier
+reader ..> tickets : uses
+barrier --> light
+reader -[hidden]right- sensor
+@enduml

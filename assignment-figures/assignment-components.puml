@@ -1,0 +1,29 @@
+@startuml
+' Example: a car park (simplified), with the events on the arrows
+left to right direction
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam defaultTextAlignment left
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam component {
+  BackgroundColor white
+  BorderColor black
+  BackgroundColor<<reactive>> #FFC0C0
+  BackgroundColor<<computing>> #FFF2B3
+}
+
+actor Driver as driver
+component "**Ticket reader**" as reader <<reactive>>
+component "**Ticket check**" as tickets <<computing>>
+component "**Car sensor**" as sensor <<input>>
+component "**Barrier**" as barrier <<reactive>>
+component "**Traffic light**" as light <<output>>
+
+driver --> reader : ticket_insert(number : integer)
+reader ..> tickets : is_valid(number : integer) : boolean
+reader --> barrier : ticket_accepted()
+reader <-- barrier : barrier_closed()
+sensor --> barrier : car_passed()
+barrier --> light : light_turn_green()\nlight_turn_red()
+@enduml

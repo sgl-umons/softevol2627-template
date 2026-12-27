@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam ActivityBackgroundColor #EAF2FB
+skinparam ActivityBorderColor #3B6EA5
+skinparam ActivityFontSize 12
+skinparam Padding 3
+skinparam ArrowColor #444444
+start
+:**0. Project setup**;
+:**1. Requirements**;
+fork
+  :**2. Detailed specification**
+components, interfaces, behaviour;
+fork again
+  :**3. User stories and scenarios**;
+end fork
+repeat
+  :**4. Models and code**
+tests, statecharts, contracts,
+computing components;
+repeat while (next requirement?) is (yes) not (no)
+repeat
+  :**5. User interface**;
+repeat while (next requirement?) is (yes) not (no)
+stop
+@enduml
