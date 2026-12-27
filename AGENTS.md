@@ -13,6 +13,7 @@ change the assignment, nor the informal specification `specs/specs-informal.md`.
   for that step. If you do not know which step the user is working on, ask.
 - Work on the current step only, in small increments (section 1.3): do not produce the results of later steps in advance.
 - If the user asks for something that contradicts the assignment, say so before you do it.
+- Ask the user for their own ideas before you propose requirements, components or scenarios.
 - If the specification or the requirements leave a question open, ask the user. Never decide silently.
 - Explain what you did and why, so that the user can judge it. Say what you did not check.
 
@@ -35,6 +36,9 @@ This file is only a starting point. Propose an improvement when:
 - you need a rule or a convention to respect the assignment, and it is missing or unclear here;
 - a step introduces a tool, a command, a check or a convention that you must know in later sessions;
 - you discover another pitfall of Sismic, Nix or another tool.
+
+Rules and conventions of the project belong in this file, not in your own memory, so that everyone and every agent follows the same
+ones.
 
 For every improvement:
 
